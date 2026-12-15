@@ -1,48 +1,38 @@
 class Solution {
-    void dfs(int[][] land, boolean[][] vis, int x, int y, int[] max) {
-        int n = land.length;
-        int m = land[0].length;
-
-        vis[x][y] = true;
-
-        max[0] = Math.max(max[0], x);
-        max[1] = Math.max(max[1], y);
-
-        int[][] dir = {{-1,0}, {1,0}, {0,-1}, {0,1}};
-
-        for(int[] d : dir) {
-            int nx = x + d[0];
-            int ny = y + d[1];
-
-            if(nx >= 0 && ny >= 0 && nx < n && ny < m
-                && land[nx][ny] == 1 && !vis[nx][ny]) {
-
-                dfs(land, vis, nx, ny, max);
-            }
-        }
-    }
-
     public int[][] findFarmland(int[][] land) {
-        ArrayList<int[]> ans = new ArrayList<>();
+        int m = land.length;
+        int n = land[0].length;
 
-        int n = land.length;
-        int m = land[0].length;
+        List<int[]> ans = new ArrayList<>();
 
-        boolean[][] vis = new boolean[n][m];
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (land[i][j] == 1) {
+                    
+                    int mxr = i;
+                    int mxc = j;
 
-        for(int i = 0; i < n; i++) {
-            for(int j = 0; j < m; j++) {
+                    for(int k = i; k<m; k++){
+                        if(land[k][j] != 1) break;
+                        mxr = k;
+                    }
 
-                if(vis[i][j] || land[i][j] == 0) continue;
 
-                int[] max = {i, j};
+                    for(int k = j; k<n; k++){
+                        if(land[i][k] != 1) break;
+                        mxc = k;
+                    }
 
-                dfs(land, vis, i, j, max);
+                    for(int k=i; k<=mxr; k++){
+                        for(int l=j; l<=mxc; l++){
+                            land[k][l] = 0;
+                        }
+                    }
 
-                ans.add(new int[]{i, j, max[0], max[1]});
+                    ans.add(new int[]{i,j,mxr,mxc});
+                }
             }
         }
-
         return ans.toArray(new int[ans.size()][]);
     }
 }
